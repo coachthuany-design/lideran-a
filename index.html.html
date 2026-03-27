@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liderança Essencial — DNA Connect Soluções Empresariais</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:  #C9A84C;
+    --goldl: #E8C97A;
+    --dark:  #000000;
+    --d2:    #0A0A0A;
+    --d3:    #141414;
+    --muted: #7A7A7A;
+    --text:  #ECECEC;
+    --t2:    #B8B8B8;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:#000;color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+  html,body{background:#000}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
+  .nl{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:.3px}
+  .nl span{color:var(--gold)}
+  .nm{display:flex;gap:32px;list-style:none}
+  .nm a{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+  .nm a:hover{color:var(--gold)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 40px 70px;position:relative;overflow:hidden;background:#000}
+  .hero::before{content:'';position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:820px;height:820px;background:radial-gradient(ellipse,rgba(201,168,76,.08) 0%,transparent 68%);pointer-events:none}
+  .badge{display:inline-block;font-size:10px;font-weight:500;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.3);padding:9px 22px;border-radius:2px;margin-bottom:44px;animation:fu .8s ease both}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(44px,7.5vw,92px);font-weight:900;line-height:1.03;letter-spacing:-1.5px;color:#fff;max-width:880px;animation:fu .8s .15s ease both}
+  .hero h1 em{font-style:italic;color:var(--gold)}
+  .hsub{font-size:clamp(16px,2.2vw,20px);font-weight:300;color:var(--t2);max-width:560px;margin-top:28px;animation:fu .8s .28s ease both}
+  .hstats{display:flex;margin-top:60px;flex-wrap:wrap;justify-content:center;animation:fu .8s .42s ease both;border:1px solid rgba(201,168,76,.14)}
+  .hs{text-align:center;padding:26px 52px;border-right:1px solid rgba(201,168,76,.14)}
+  .hs:last-child{border-right:none}
+  .hs .n{font-family:'Playfair Display',serif;font-size:40px;font-weight:700;color:var(--gold);line-height:1}
+  .hs .l{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .scue{margin-top:68px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:12px;animation:fu .8s .56s ease both}
+  .scue::after{content:'';width:1px;height:38px;background:rgba(201,168,76,.4);animation:pulse 2s ease infinite}
+
+  /* SHARED */
+  .sec{padding:100px 40px;max-width:1100px;margin:0 auto;background:#000}
+  .fl{width:100%;height:1px;background:rgba(255,255,255,.06)}
+  .sl{font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .sl::before{content:'';width:28px;height:1px;background:var(--gold)}
+  .st{font-family:'Playfair Display',serif;font-size:clamp(30px,4.5vw,50px);font-weight:700;line-height:1.15;color:#fff;max-width:680px}
+  .st em{font-style:italic;color:var(--gold)}
+
+  /* 6 CARDS */
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(256px,1fr));gap:2px;margin-top:56px;border:1px solid rgba(255,255,255,.05)}
+  .card{background:var(--d2);padding:40px 32px;border:1px solid rgba(255,255,255,.04);transition:background .3s,border-color .3s}
+  .card:hover{background:var(--d3);border-color:rgba(201,168,76,.2)}
+  .card .ic{font-size:24px;margin-bottom:18px;display:block}
+  .card h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:12px}
+  .card p{font-size:13.5px;color:var(--t2);line-height:1.72}
+
+  /* FRASE */
+  .fw{padding:100px 40px;text-align:center;position:relative;overflow:hidden;background:#000}
+  .fw::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:680px;height:680px;background:radial-gradient(ellipse,rgba(201,168,76,.06) 0%,transparent 66%);pointer-events:none}
+  .fw blockquote{font-family:'Playfair Display',serif;font-size:clamp(26px,4.2vw,50px);font-weight:700;font-style:italic;color:#fff;line-height:1.25;max-width:840px;margin:0 auto;position:relative;z-index:1}
+  .fw blockquote em{color:var(--gold);font-style:normal}
+  .fa{margin-top:28px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);position:relative;z-index:1}
+
+  /* CONTEÚDO PROGRAMÁTICO */
+  .ew{padding:100px 0;background:#000}
+  .ei{max-width:1100px;margin:0 auto;padding:0 40px}
+  .eh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:40px;flex-wrap:wrap}
+  .eh p{font-size:15px;color:var(--t2);max-width:380px;font-weight:300}
+
+  .egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px}
+  .ec{background:var(--d2);padding:36px 32px;border:1px solid rgba(255,255,255,.05);transition:border-color .3s,background .3s}
+  .ec:hover{background:var(--d3);border-color:rgba(201,168,76,.22)}
+  .et{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:18px}
+  .etl{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+  .etl li{font-size:13px;color:var(--t2);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+  .etl li::before{content:'—';color:var(--gold);font-size:11px;flex-shrink:0;margin-top:3px}
+  .etag{display:inline-block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);padding:4px 10px;border-radius:2px}
+
+  /* PARA QUEM */
+  .pqg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:56px}
+  .pqi{background:var(--d2);padding:36px;border:1px solid rgba(255,255,255,.05);display:flex;gap:18px;align-items:flex-start}
+  .pqd{width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:8px}
+  .pqi h4{font-size:15px;font-weight:500;color:#fff;margin-bottom:8px}
+  .pqi p{font-size:13px;color:var(--t2);line-height:1.65}
+
+  /* MENTORA */
+  .mw{padding:100px 40px;background:var(--d2)}
+  .mi{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+  .mt p{font-size:15.5px;color:var(--t2);line-height:1.82;margin-top:24px;font-weight:300}
+  .mstats{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px}
+  .ms{background:var(--d3);padding:22px;border:1px solid rgba(255,255,255,.05)}
+  .ms .n{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);line-height:1}
+  .ms .l{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.5px}
+  .mq{border-left:2px solid var(--gold);padding-left:30px}
+  .mq blockquote{font-family:'Playfair Display',serif;font-size:clamp(22px,2.8vw,34px);font-weight:700;font-style:italic;color:#fff;line-height:1.35}
+  .mq blockquote em{color:var(--gold);font-style:normal}
+  .mq p{font-size:13px;color:var(--muted);margin-top:22px;letter-spacing:.8px}
+
+  /* CTA */
+  .cw{padding:120px 40px;text-align:center;position:relative;overflow:hidden;background:#000}
+  .cw::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(255,255,255,.01) 60px,rgba(255,255,255,.01) 61px),repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(255,255,255,.01) 60px,rgba(255,255,255,.01) 61px)}
+  .cw h2{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,58px);font-weight:900;color:#fff;max-width:680px;margin:0 auto;line-height:1.1;position:relative;z-index:1}
+  .cw h2 em{color:var(--gold);font-style:italic}
+  .cw>.cp{font-size:17px;color:var(--t2);max-width:460px;margin:24px auto 0;position:relative;z-index:1}
+  .cbtns{margin-top:48px;position:relative;z-index:1;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .bg{background:var(--gold);color:#000;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;padding:18px 48px;text-decoration:none;transition:background .2s,transform .15s;display:inline-block}
+  .bg:hover{background:var(--goldl);transform:translateY(-1px)}
+  .bo{background:transparent;color:var(--gold);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;padding:17px 48px;border:1px solid rgba(201,168,76,.45);text-decoration:none;transition:border-color .2s,color .2s;display:inline-block}
+  .bo:hover{border-color:var(--gold);color:var(--goldl)}
+
+  /* FOOTER */
+  footer{padding:36px 48px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;max-width:1100px;margin:0 auto;background:#000}
+  .flogo{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff}
+  .flogo span{color:var(--gold)}
+  footer p{font-size:12px;color:var(--t2);letter-spacing:.8px}
+
+  /* ANIM */
+  @keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .rv.vis{opacity:1;transform:translateY(0)}
+
+  /* TURMA INFO */
+  .tw{background:var(--d2);width:100%}
+  .ti{max-width:1100px;margin:0 auto;padding:60px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px}
+  .titem{padding:32px;border:1px solid rgba(255,255,255,.05);text-align:center}
+  .titem .tico{font-size:22px;margin-bottom:12px}
+  .titem .tl{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .titem .tv{font-size:17px;font-weight:500;color:#fff;line-height:1.4}
+  .titem .tv em{color:var(--gold);font-style:normal}
+  .tdesc{padding:0 40px 48px;max-width:1100px;margin:0 auto}
+  .tdesc p{font-size:13px;color:var(--muted);text-align:center;letter-spacing:.5px}
+  .tdesc strong{color:var(--gold)}
+
+  /* DEPOIMENTOS */
+  .dw{padding:100px 0;background:#000}
+  .di{max-width:1100px;margin:0 auto;padding:0 40px}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px;margin-top:56px}
+  .dcard{background:var(--d2);border:1px solid rgba(255,255,255,.05);overflow:hidden;transition:border-color .3s}
+  .dcard:hover{border-color:rgba(201,168,76,.25)}
+  .dthumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(.85);transition:filter .3s}
+  .dcard:hover .dthumb{filter:brightness(1)}
+  .dinfo{padding:20px 24px 24px}
+  .dname{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+  .drole{font-size:12px;color:var(--muted);letter-spacing:.5px}
+  .dwiz{margin-top:56px;border:1px solid rgba(201,168,76,.2);padding:40px 48px;background:rgba(201,168,76,.03);max-width:800px}
+  .dwiz blockquote{font-family:'Playfair Display',serif;font-size:clamp(18px,2.5vw,26px);font-weight:700;font-style:italic;color:#fff;line-height:1.4}
+  .dwiz cite{display:block;margin-top:16px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-style:normal}
+
+  /* FAQ */
+  .faqw{padding:100px 0;background:var(--d2)}
+  .faqi{max-width:780px;margin:0 auto;padding:0 40px}
+  .faqh{margin-bottom:56px}
+  .faqitem{border-bottom:1px solid rgba(255,255,255,.07);overflow:hidden}
+  .faqq{width:100%;background:none;border:none;color:#fff;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:400;text-align:left;padding:22px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .faqq:hover{color:var(--gold)}
+  .faqq .arr{color:var(--gold);font-size:20px;transition:transform .3s;flex-shrink:0}
+  .faqq.open .arr{transform:rotate(45deg)}
+  .faqa{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+  .faqa.open{max-height:200px;padding-bottom:20px}
+  .faqa p{font-size:14px;color:var(--t2);line-height:1.75}
+
+  /* MENTORA COM FOTO */
+  .mphoto{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;filter:brightness(.9)}
+
+  /* IMG FALLBACK */
+  .dthumb-wrap{width:100%;aspect-ratio:16/9;background:var(--d3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden}
+  .dthumb-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85);transition:filter .3s}
+  .dcard:hover .dthumb-wrap img{filter:brightness(1)}
+  .dthumb-wrap .dini{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold);z-index:1;display:none}
+  .dthumb-wrap .play{width:44px;height:44px;border:1.5px solid rgba(201,168,76,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1;display:none}
+  .dthumb-wrap .play::after{content:'';border-left:14px solid var(--gold);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+  .mphoto-wrap{width:100%;aspect-ratio:3/4;background:var(--d3);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+  .mphoto-wrap img{width:100%;height:100%;object-fit:cover;object-position:top;filter:brightness(.9)}
+  .mphoto-wrap .mini{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--gold);display:none}
+
+  @media(max-width:768px){
+    nav{padding:18px 24px}.nm{display:none}
+    .hero{padding:110px 24px 60px}.hs{padding:20px 28px}
+    .sec{padding:70px 24px}.fw{padding:70px 24px}
+    .ei{padding:0 24px}.ew{padding:70px 0}
+    .mi{grid-template-columns:1fr;gap:48px}.mw{padding:70px 24px}
+    .pqg{grid-template-columns:1fr}.cw{padding:80px 24px}
+    footer{padding:30px 24px}
+    .ti{padding:40px 24px}.tdesc{padding:0 24px 32px}
+    .di{padding:0 24px}.dw{padding:70px 0}
+    .faqi{padding:0 24px}.faqw{padding:70px 0}
+    .dwiz{padding:28px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nl">DNA <span>Connect</span> Soluções Empresariais</div>
+  <ul class="nm">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#encontros">Encontros</a></li>
+    <li><a href="#mentora">Mentora</a></li>
+    <li><a href="#inscricao">Inscrição</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Formação Presencial · 10 Encontros</div>
+  <h1>Treinamento de<br><em>Liderança e Resultado</em></h1>
+  <p class="hsub">A formação que transforma profissionais em líderes que geram resultado, constroem times e escalam negócios com propósito.</p>
+  <div class="hstats">
+    <div class="hs"><div class="n">10</div><div class="l">Encontros</div></div>
+    <div class="hs"><div class="n">+20</div><div class="l">Ferramentas</div></div>
+    <div class="hs"><div class="n">100%</div><div class="l">Aplicado</div></div>
+  </div>
+  <div class="scue">Role para conhecer</div>
+</div>
+
+<!-- O QUE VAI DESENVOLVER -->
+<section class="sec" id="sobre">
+  <div class="rv">
+    <div class="sl">O que você vai desenvolver</div>
+    <h2 class="st">Uma liderança que <em>move pessoas</em> e gera resultado real</h2>
+  </div>
+  <div class="cgrid rv" style="transition-delay:.1s">
+    <div class="card">
+      <span class="ic">🧠</span>
+      <h3>Mentalidade de Líder</h3>
+      <p>Crenças fortalecedoras, propósito claro e a psicologia por trás dos líderes que constroem legados.</p>
+    </div>
+    <div class="card">
+      <span class="ic">🎯</span>
+      <h3>Estratégia e Metas</h3>
+      <p>Como definir, comunicar e cobrar metas de forma que a equipe não só entenda, mas queira alcançar.</p>
+    </div>
+    <div class="card">
+      <span class="ic">⚙️</span>
+      <h3>Gestão e Operação</h3>
+      <p>Organização empresarial, delegação, produtividade e os sistemas que fazem uma empresa rodar em alta performance.</p>
+    </div>
+    <div class="card">
+      <span class="ic">🗣️</span>
+      <h3>Comunicação de Impacto</h3>
+      <p>PNL aplicada, linguagem que persuade, feedback que desenvolve e presença que inspira.</p>
+    </div>
+    <div class="card">
+      <span class="ic">👥</span>
+      <h3>Gestão de Equipes</h3>
+      <p>Como contratar certo, desenvolver talentos, criar clima organizacional e transformar grupo em time.</p>
+    </div>
+    <div class="card">
+      <span class="ic">📈</span>
+      <h3>Visão de Negócio</h3>
+      <p>Marketing pessoal, arquétipos de liderança e posicionamento no mercado.</p>
+    </div>
+  </div>
+</section>
+
+<div class="fl"></div>
+
+<!-- FRASE -->
+<div class="fw rv">
+  <blockquote>"Ou você faz <em>poeira</em>… ou você come poeira."</blockquote>
+  <p class="fa">Thuany Thomé · Mentora e Consultora Empresarial</p>
+</div>
+
+<div class="fl"></div>
+
+<!-- TURMA -->
+<div class="tw">
+  <div class="ti rv">
+    <div class="titem"><div class="tico">📅</div><div class="tl">Início</div><div class="tv"><em>29 de abril</em></div></div>
+    <div class="titem"><div class="tico">🕒</div><div class="tl">Horário</div><div class="tv">Quartas-feiras<br>15h às 17h30</div></div>
+    <div class="titem"><div class="tico">📍</div><div class="tl">Local</div><div class="tv">Caxias do Sul <em>/ RS</em><br>Presencial</div></div>
+    <div class="titem"><div class="tico">💳</div><div class="tl">Investimento</div><div class="tv"><em>R$ 970</em><br>3x sem juros</div></div>
+    <div class="titem"><div class="tico">💳</div><div class="tl">Ou parcele em</div><div class="tv">até <em>12x</em> no cartão<br><span style="font-size:12px;color:var(--muted)">+ taxa</span></div></div>
+  </div>
+  <div class="tdesc rv" style="transition-delay:.1s">
+    <p>🏢 <strong>Desconto especial para mais de 1 funcionário da mesma empresa.</strong> Entre em contato e saiba mais.</p>
+  </div>
+</div>
+
+<div class="fl"></div>
+
+<!-- CONTEÚDO PROGRAMÁTICO -->
+<div class="ew" id="encontros">
+  <div class="ei">
+    <div class="eh rv">
+      <div>
+        <div class="sl">Conteúdo Programático</div>
+        <h2 class="st">Os <em>10 Encontros</em> da Formação</h2>
+      </div>
+      <p>Cada encontro combina teoria aplicada, ferramentas práticas, dinâmicas e tarefas de implementação real no seu negócio.</p>
+    </div>
+
+    <div class="egrid">
+
+      <div class="ec rv">
+        <div class="et">Fundamentos da Liderança</div>
+        <ul class="etl">
+          <li>O que é liderança</li>
+          <li>Diagnóstico: autoavaliação como líder</li>
+          <li>Características de um líder de resultado</li>
+          <li>Pontos estratégicos para uma liderança eficaz</li>
+          <li>Acordos, comprometimento e contrato da formação</li>
+        </ul>
+        <span class="etag">Visão 360°</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.04s">
+        <div class="et">Modelos de Liderança e Missão</div>
+        <ul class="etl">
+          <li>Os 3 modelos: escravagista, comportamental e inspiracional</li>
+          <li>Liderança situacional: o líder que se adapta como a água</li>
+          <li>Qual o seu modelo predominante?</li>
+          <li>Missão do líder e missão da empresa</li>
+          <li>Ferramenta SMART para definição de metas</li>
+        </ul>
+        <span class="etag">Identidade</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.08s">
+        <div class="et">Propósito, Confiança e Equipe</div>
+        <ul class="etl">
+          <li>Propósito e missão — Viktor Frankl</li>
+          <li>Metas e indicadores: quem não mede, não gerencia</li>
+          <li>A chave da liderança: confiança = caráter + competência + missão</li>
+          <li>Técnica de PNL Rapport</li>
+          <li>Estilos de funcionários: bando, grupo, equipe ou time</li>
+        </ul>
+        <span class="etag">Estratégia</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.12s">
+        <div class="et">Gestão de Equipe e Liderança Aplicada</div>
+        <ul class="etl">
+          <li>Quem contratar para o meu time</li>
+          <li>Estilos de liderança: autocrático, compreensivo e permissivo</li>
+          <li>Foco dos grandes líderes: pessoas, processos e resultados</li>
+          <li>Fases gerenciais: recrutar, educar, ensinar, reativar</li>
+          <li>Clima organizacional e como o líder o direciona</li>
+        </ul>
+        <span class="etag">Gestão de Pessoas</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.16s">
+        <div class="et">Gestão do Tempo e Produtividade</div>
+        <ul class="etl">
+          <li>Teste Tríade do Tempo — Cristian Barbosa</li>
+          <li>Tríade ideal: 70% importante, 20% urgente, 10% circunstancial</li>
+          <li>6 estratégias de produtividade para líderes</li>
+          <li>Centralizar informações, planejamento diário e delegação</li>
+          <li>Estratégia 3V: ver e fazer, ver e delegar, ver e cobrar</li>
+        </ul>
+        <span class="etag">Produtividade</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.20s">
+        <div class="et">Perfil Comportamental e Programação Mental</div>
+        <ul class="etl">
+          <li>Teste de Preferência Cerebral aplicado</li>
+          <li>Os 4 perfis predominantes</li>
+          <li>Pontos fortes, desafios e motivadores de cada perfil</li>
+          <li>Como liderar cada perfil de forma diferente</li>
+          <li>Programação neural: como suas crenças definem seu resultado</li>
+        </ul>
+        <span class="etag">Comportamento</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.24s">
+        <div class="et">Crenças Limitantes e Mentalidade Vencedora</div>
+        <ul class="etl">
+          <li>O que são crenças e como elas controlam seus resultados</li>
+          <li>Como identificar e eliminar crenças limitantes</li>
+          <li>Dor x prazer: a força motriz de todas as decisões</li>
+          <li>Técnica: a mesa de 4 pernas para criar crenças fortalecedoras</li>
+          <li>Comprovação científica: efeito placebo e Dr. Bernie Siegel</li>
+        </ul>
+        <span class="etag">Mentalidade</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.28s">
+        <div class="et">Visualização, Modelagem e Poder da Mente</div>
+        <ul class="etl">
+          <li>Técnica de visualização — experimento do tiro ao alvo</li>
+          <li>O líder precisa primeiro acreditar que é possível</li>
+          <li>Técnica de Modelagem de PNL</li>
+          <li>Como identificar crenças de líderes de sucesso e copiá-las</li>
+        </ul>
+        <span class="etag">PNL Avançado</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.32s">
+        <div class="et">Comunicação Poderosa e Linguagem</div>
+        <ul class="etl">
+          <li>Poder das palavras — Louise Hay e Masaru Emoto</li>
+          <li>Afirmações positivas e a técnica da sentença</li>
+          <li>Regra 7-38-55: palavras, tom de voz e linguagem corporal</li>
+          <li>PNL na comunicação</li>
+        </ul>
+        <span class="etag">Comunicação</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.36s">
+        <div class="et">Presença, Imagem e Feedback</div>
+        <ul class="etl">
+          <li>Somos julgados por 4 coisas: o que fazemos, aparência, o que dizemos e como dizemos</li>
+          <li>Marketing pessoal estratégico no mundo dos negócios</li>
+          <li>Sistemas representacionais: visual, auditivo e cinestésico</li>
+          <li>Como dar feedback que transforma</li>
+          <li>Feedback do dia a dia x ciclos de feedback</li>
+        </ul>
+        <span class="etag">Presença</span>
+      </div>
+
+      <div class="ec rv" style="transition-delay:.40s">
+        <div class="et">Autorresponsabilidade e Arquétipos</div>
+        <ul class="etl">
+          <li>Autorresponsabilidade: as 6 leis do líder que não se vitimiza</li>
+          <li>Arquétipos de liderança</li>
+          <li>Recapitulação da jornada e plano de ação 90 dias</li>
+        </ul>
+        <span class="etag">Encerramento</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PARA QUEM -->
+<section class="sec">
+  <div class="rv">
+    <div class="sl">Para quem é essa formação</div>
+    <h2 class="st">Feita para quem <em>lidera de verdade</em></h2>
+  </div>
+  <div class="pqg rv" style="transition-delay:.1s">
+    <div class="pqi">
+      <div class="pqd"></div>
+      <div>
+        <h4>Líderes e coordenadores</h4>
+        <p>Que foram promovidos por resultado técnico mas nunca tiveram formação em liderança de pessoas ou querem se aperfeiçoar.</p>
+      </div>
+    </div>
+    <div class="pqi">
+      <div class="pqd"></div>
+      <div>
+        <h4>Líderes em transição</h4>
+        <p>Que sentem que a equipe não entrega, não se compromete e que a empresa depende demais deles.</p>
+      </div>
+    </div>
+    <div class="pqi" style="grid-column:1/-1">
+      <div class="pqd"></div>
+      <div>
+        <h4>Profissionais em ascensão</h4>
+        <p>Que querem se preparar para uma liderança sólida antes de assumir a cadeira de gestão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fl"></div>
+
+<!-- MENTORA -->
+<div class="mw" id="mentora">
+  <div class="mi">
+    <div class="mt rv">
+      <div class="sl">Quem conduz</div>
+      <h2 class="st" style="max-width:100%">Thuany <em>Thomé</em></h2>
+      <p>Mentora empresarial com mais de uma década de experiência, MBA pela FGV e 7 empresas fundadas. Criadora da "Mentoria Executiva com Implementação" — onde ela não apenas orienta, mas entra na operação junto com você.</p>
+      <p>Já atuou com clínicas, imobiliárias, indústrias, restaurantes e empresas em fase de crescimento, sempre com foco em resultado concreto e rápido.</p>
+      <div class="mstats">
+        <div class="ms"><div class="n">1+Década</div><div class="l">Experiência</div></div>
+        <div class="ms"><div class="n">7</div><div class="l">Empresas fundadas</div></div>
+        <div class="ms"><div class="n">MBA</div><div class="l">FGV</div></div>
+        <div class="ms"><div class="n">100%</div><div class="l">Implementação real</div></div>
+      </div>
+    </div>
+    <div class="mq rv" style="transition-delay:.15s">
+      <blockquote>"Ou você faz <em>poeira</em>… ou você come poeira."</blockquote>
+      <p>@thuanythome · thuanythome.com.br</p>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faqw">
+  <div class="faqi">
+    <div class="faqh rv">
+      <div class="sl">Dúvidas frequentes</div>
+      <h2 class="st">Perguntas <em>e respostas</em></h2>
+    </div>
+    <div class="faqitem rv" style="transition-delay:.05s">
+      <button class="faqq" onclick="toggle(this)">A formação é presencial ou online? <span class="arr">+</span></button>
+      <div class="faqa"><p>Presencial, em Caxias do Sul/RS. Os encontros acontecem às quartas-feiras, das 15h às 17h30, a partir de 29 de abril.</p></div>
+    </div>
+    <div class="faqitem rv" style="transition-delay:.08s">
+      <button class="faqq" onclick="toggle(this)">Preciso ter equipe para participar? <span class="arr">+</span></button>
+      <div class="faqa"><p>Não necessariamente. A formação é indicada para quem já lidera, está em transição para uma posição de liderança ou quer se preparar para isso. O importante é a intenção de liderar com resultado.</p></div>
+    </div>
+    <div class="faqitem rv" style="transition-delay:.11s">
+      <button class="faqq" onclick="toggle(this)">Posso inscrever mais de um funcionário da minha empresa? <span class="arr">+</span></button>
+      <div class="faqa"><p>Sim! Há desconto especial para empresas que inscrevem mais de um colaborador na mesma turma. Entre em contato pelo WhatsApp para saber mais.</p></div>
+    </div>
+    <div class="faqitem rv" style="transition-delay:.14s">
+      <button class="faqq" onclick="toggle(this)">Qual é o investimento? <span class="arr">+</span></button>
+      <div class="faqa"><p>R$ 970,00 em até 3x sem juros, ou parcelado em até 12x no cartão de crédito (+ taxa da operadora). Entre em contato pelo WhatsApp para garantir sua vaga.</p></div>
+    </div>
+    <div class="faqitem rv" style="transition-delay:.17s">
+      <button class="faqq" onclick="toggle(this)">Tem certificado ao final? <span class="arr">+</span></button>
+      <div class="faqa"><p>Sim. Ao concluir a formação você recebe certificado de participação na Formação em Líder Coach — Treinamento de Liderança e Resultado.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="fl"></div>
+
+<!-- CTA -->
+<div class="cw" id="inscricao">
+  <h2 class="rv">Pronto para <em>fazer poeira</em>?</h2>
+  <p class="cp rv" style="transition-delay:.1s">10 encontros. Uma transformação que fica para a vida toda e para o resultado da sua empresa.</p>
+  <p class="rv" style="transition-delay:.15s;font-size:13px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:24px;position:relative;z-index:1">⚡ Vagas limitadas · Início 29 de abril</p>
+  <div class="cbtns rv" style="transition-delay:.2s">
+    <a href="https://wa.me/5554991758479" class="bg">Quero me inscrever</a>
+    <a href="https://instagram.com/thuanythome" class="bo">Ver no Instagram</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="fl"></div>
+<div style="background:#000;width:100%">
+<footer>
+  <div class="flogo">DNA <span>Connect</span> Soluções Empresariais</div>
+  <p>Formação em Líder Coach · Treinamento de Liderança e Resultado</p>
+  <p style="font-size:11px;color:var(--muted)">thuanythome.com.br</p>
+</footer>
+</div>
+
+<script>
+  const io = new IntersectionObserver(
+    es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); }),
+    {threshold:.08}
+  );
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  function toggle(btn) {
+    btn.classList.toggle('open');
+    const ans = btn.nextElementSibling;
+    ans.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
